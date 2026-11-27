@@ -3,6 +3,22 @@
  Java : Swing + Threads + Sockets TCP + JDBC + Serialisation + Fichiers
 ===============================================================================
 
+---------------------------------------------------------------------
+Attention:
+Un seul jar est fourni : ReservationClient.jar. Il contient le serveur et le client.
+1) Demarrer MySQL (XAMPP).
+2) Serveur :  java -cp ReservationClient.jar reservation.net.ReservationServer
+3) Client  :  java -jar ReservationClient.jar   (ou double-clic)
+
+----> donc Comment vous lancez le serveur avec ce seul jar???
+
+Dans un terminal, depuis le dossier du jar :
+
+java -cp ReservationClient.jar reservation.net.ReservationServer
+
+Puis vous double-clique sur ReservationClient.jar (ou java -jar ReservationClient.jar) pour le client, autant de fois que tu veut.
+----------------------------------------------------------------
+
 1. CONTENU DU LIVRABLE
 -------------------------------------------------------------------------------
  help.txt                       ce fichier
