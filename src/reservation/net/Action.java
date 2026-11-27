@@ -1,0 +1,9 @@
+package reservation.net;
+
+/** Opérations échangées entre le client et le serveur. */
+public enum Action {
+    LOGIN, LOGOUT, PING,
+    LIST_SALLES, ADD_SALLE, UPDATE_SALLE, DELETE_SALLE,
+    LIST_RESERVATIONS, SEARCH_RESERVATIONS, ADD_RESERVATION, UPDATE_RESERVATION, CANCEL_RESERVATION, DELETE_RESERVATION,
+    GET_STATS, LOG_EVENT
+}

@@ -1,0 +1,44 @@
+=== TESTS DE VALIDATION - Réservation de salles ===
+
+1) Authentification et opérations CRUD
+  [OK]  Login avec mauvais mot de passe refusé  ->  Email ou mot de passe incorrect.
+  [OK]  Opération sans authentification refusée  ->  Authentification requise.
+  [OK]  Login correct (rôle USER)  ->  Ahmed Bennani
+  [OK]  CREATE : réservation ajoutée  ->  id=5
+  [OK]  READ : réservation retrouvée
+  [OK]  SEARCH : recherche par motif
+  [OK]  UPDATE : horaires et motif modifiés  ->  Reservation#5 Amphi 1 2028-11-15 08:00-11:00 [CONFIRMEE]
+  [OK]  Un utilisateur ne peut pas annuler la réservation d'un autre  ->  Vous ne pouvez modifier que vos propres réservations.
+  [OK]  CANCEL : statut ANNULEE
+  [OK]  DELETE : réservation supprimée
+  [OK]  Salle marquée indisponible refusée  ->  Cette salle est actuellement indisponible.
+  [OK]  Heures incohérentes refusées  ->  L'heure de fin doit être postérieure à l'heure de début.
+  [OK]  Un USER ne peut pas ajouter de salle  ->  Action réservée à l'administrateur.
+  [OK]  ADMIN : ajout de salle
+  [OK]  ADMIN : modification de salle
+  [OK]  ADMIN : suppression de salle
+
+2) Au moins trois clients connectés simultanément
+  [OK]  4 clients connectés en même temps  ->  clients actifs côté serveur : 6
+  [OK]  Chaque client exécute 20 requêtes en parallèle sans erreur
+
+3) Réservations concurrentes (même salle, même jour, horaires qui se chevauchent)
+  [OK]  Exactement UN client obtient la réservation  ->  succès=1
+  [OK]  Les 7 autres reçoivent un message d'indisponibilité  ->  refus=7 ; message : Salle indisponible : ce créneau chevauche une réservation existante.
+
+3b) Garantie au niveau de la base de données (insertions SQL directes concurrentes)
+  [OK]  Le trigger de la base laisse passer une seule insertion  ->  insérées=1, rejetées=5
+
+4) Fichiers : logs.txt, export CSV, sérialisation binaire
+  [OK]  Export CSV : en-tête + une ligne par réservation  ->  6 lignes
+  [OK]  Sauvegarde binaire puis relecture identique  ->  5 réservations relues
+  [OK]  logs.txt contient date | utilisateur | opération | résultat
+  [OK]  logs.txt contient les échecs (ex. indisponibilité)
+
+5) Comportement du client en cas de perte de connexion
+  [OK]  Client connecté avant la coupure
+  [OK]  Client informé de la perte de connexion (ConnectionLostException)  ->  Connexion avec le serveur perdue (Broken pipe).
+  [OK]  Le client passe à l'état « déconnecté »
+  [OK]  Connexion impossible quand le serveur est arrêté (message clair)  ->  Impossible de joindre le serveur localhost:5000 (Connection refused (connect failed))
+
+=== RÉSULTAT : 29 tests réussis, 0 échoués ===

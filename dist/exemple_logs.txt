@@ -1,0 +1,161 @@
+2026-11-27 10:37:42 | - | SERVEUR | Serveur démarré sur le port 5000
+2026-11-27 10:37:43 | - | CONNEXION | Client connecté /127.0.0.1:57922 (clients actifs : 1)
+2026-11-27 10:37:43 | admin@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:43 | admin@reservation.ma | LIST_SALLES | SUCCES
+2026-11-27 10:37:43 | - | CONNEXION | Client connecté /127.0.0.1:57938 (clients actifs : 2)
+2026-11-27 10:37:43 | admin@reservation.ma | LOGIN | ECHEC - Email ou mot de passe incorrect.
+2026-11-27 10:37:43 | anonyme | LIST_SALLES | ECHEC - Authentification requise.
+2026-11-27 10:37:43 | ahmed@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:43 | ahmed@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 08:00-10:00) | SUCCES
+2026-11-27 10:37:43 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:43 | ahmed@reservation.ma | SEARCH_RESERVATIONS | SUCCES
+2026-11-27 10:37:43 | ahmed@reservation.ma | UPDATE_RESERVATION (salle=3, 2028-11-15 08:00-11:00) | SUCCES
+2026-11-27 10:37:43 | - | CONNEXION | Client connecté /127.0.0.1:57940 (clients actifs : 3)
+2026-11-27 10:37:44 | salma@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:44 | salma@reservation.ma | CANCEL_RESERVATION (id=5) | ECHEC - Vous ne pouvez modifier que vos propres réservations.
+2026-11-27 10:37:44 | ahmed@reservation.ma | CANCEL_RESERVATION (id=5) | SUCCES
+2026-11-27 10:37:44 | admin@reservation.ma | SEARCH_RESERVATIONS | SUCCES
+2026-11-27 10:37:44 | ahmed@reservation.ma | DELETE_RESERVATION (id=5) | SUCCES
+2026-11-27 10:37:44 | admin@reservation.ma | SEARCH_RESERVATIONS | SUCCES
+2026-11-27 10:37:44 | ahmed@reservation.ma | ADD_RESERVATION (salle=6, 2028-11-15 08:00-09:00) | ECHEC - Cette salle est actuellement indisponible.
+2026-11-27 10:37:44 | ahmed@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 10:00-09:00) | ECHEC - L'heure de fin doit être postérieure à l'heure de début.
+2026-11-27 10:37:44 | ahmed@reservation.ma | ADD_SALLE (Salle pirate) | ECHEC - Action réservée à l'administrateur.
+2026-11-27 10:37:44 | admin@reservation.ma | ADD_SALLE (Salle TEST-1795775864622) | SUCCES
+2026-11-27 10:37:44 | admin@reservation.ma | LIST_SALLES | SUCCES
+2026-11-27 10:37:44 | admin@reservation.ma | UPDATE_SALLE (Salle TEST-1795775864622) | SUCCES
+2026-11-27 10:37:44 | admin@reservation.ma | LIST_SALLES | SUCCES
+2026-11-27 10:37:44 | admin@reservation.ma | DELETE_SALLE (id=7) | SUCCES
+2026-11-27 10:37:45 | admin@reservation.ma | LIST_SALLES | SUCCES
+2026-11-27 10:37:45 | ahmed@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57938 (clients actifs : 2)
+2026-11-27 10:37:45 | - | CONNEXION | Client connecté /127.0.0.1:57944 (clients actifs : 3)
+2026-11-27 10:37:45 | admin@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:45 | - | CONNEXION | Client connecté /127.0.0.1:57956 (clients actifs : 4)
+2026-11-27 10:37:45 | ahmed@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:45 | - | CONNEXION | Client connecté /127.0.0.1:57972 (clients actifs : 5)
+2026-11-27 10:37:45 | salma@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:45 | - | CONNEXION | Client connecté /127.0.0.1:57978 (clients actifs : 6)
+2026-11-27 10:37:45 | youssef@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:45 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:45 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57940 (clients actifs : 5)
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:46 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | salma@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | ahmed@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | youssef@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:47 | salma@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57972 (clients actifs : 4)
+2026-11-27 10:37:47 | youssef@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57978 (clients actifs : 2)
+2026-11-27 10:37:47 | admin@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57944 (clients actifs : 3)
+2026-11-27 10:37:47 | ahmed@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57956 (clients actifs : 2)
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:57988 (clients actifs : 2)
+2026-11-27 10:37:47 | ahmed@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:58000 (clients actifs : 3)
+2026-11-27 10:37:47 | salma@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:58016 (clients actifs : 4)
+2026-11-27 10:37:47 | youssef@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:58032 (clients actifs : 5)
+2026-11-27 10:37:47 | admin@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:58048 (clients actifs : 6)
+2026-11-27 10:37:47 | ahmed@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:58054 (clients actifs : 7)
+2026-11-27 10:37:47 | salma@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:58066 (clients actifs : 8)
+2026-11-27 10:37:47 | youssef@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:47 | - | CONNEXION | Client connecté /127.0.0.1:58070 (clients actifs : 9)
+2026-11-27 10:37:47 | admin@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:48 | ahmed@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 13:30-14:45) | SUCCES
+2026-11-27 10:37:48 | youssef@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 13:30-14:45) | ECHEC - Salle indisponible : ce créneau chevauche une réservation existante.
+2026-11-27 10:37:48 | salma@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 14:30-15:45) | ECHEC - Salle indisponible : ce créneau chevauche une réservation existante.
+2026-11-27 10:37:48 | admin@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 14:30-15:45) | ECHEC - Salle indisponible : ce créneau chevauche une réservation existante.
+2026-11-27 10:37:48 | ahmed@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 13:30-14:45) | ECHEC - Salle indisponible : ce créneau chevauche une réservation existante.
+2026-11-27 10:37:48 | youssef@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 13:30-14:45) | ECHEC - Salle indisponible : ce créneau chevauche une réservation existante.
+2026-11-27 10:37:48 | admin@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 14:30-15:45) | ECHEC - Salle indisponible : ce créneau chevauche une réservation existante.
+2026-11-27 10:37:48 | salma@reservation.ma | ADD_RESERVATION (salle=3, 2028-11-15 14:30-15:45) | ECHEC - Salle indisponible : ce créneau chevauche une réservation existante.
+2026-11-27 10:37:48 | salma@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58054 (clients actifs : 8)
+2026-11-27 10:37:48 | admin@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58032 (clients actifs : 7)
+2026-11-27 10:37:48 | youssef@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58066 (clients actifs : 6)
+2026-11-27 10:37:48 | ahmed@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58048 (clients actifs : 1)
+2026-11-27 10:37:48 | salma@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58000 (clients actifs : 2)
+2026-11-27 10:37:48 | ahmed@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57988 (clients actifs : 5)
+2026-11-27 10:37:48 | youssef@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58016 (clients actifs : 3)
+2026-11-27 10:37:48 | admin@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58070 (clients actifs : 4)
+2026-11-27 10:37:48 | admin@reservation.ma | LIST_RESERVATIONS | SUCCES
+2026-11-27 10:37:48 | admin@reservation.ma | EXPORT_CSV | test_export.csv (5 lignes)
+2026-11-27 10:37:48 | - | CONNEXION | Client connecté /127.0.0.1:58086 (clients actifs : 2)
+2026-11-27 10:37:48 | ahmed@reservation.ma | LOGIN | SUCCES
+2026-11-27 10:37:48 | admin@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:57922 (clients actifs : 1)
+2026-11-27 10:37:48 | - | SERVEUR | Serveur arrêté
+2026-11-27 10:37:48 | ahmed@reservation.ma | DECONNEXION | Client déconnecté /127.0.0.1:58086 (clients actifs : 0)

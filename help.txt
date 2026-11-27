@@ -1,0 +1,172 @@
+===============================================================================
+ APPLICATION DE GESTION DES RESERVATIONS DE SALLES  -  help.txt
+ Java : Swing + Threads + Sockets TCP + JDBC + Serialisation + Fichiers
+===============================================================================
+
+1. CONTENU DU LIVRABLE
+-------------------------------------------------------------------------------
+ help.txt                       ce fichier
+ src/                           code source Java (packages reservation.*)
+ lib/mariadb-java-client.jar    pilote JDBC (a ajouter au projet dans IntelliJ)
+ database/ReservationDB.sql     export de la base de donnees (structure + donnees)
+ dist/ReservationServer.jar     serveur (executable)
+ dist/ReservationClient.jar     client graphique Swing (executable)
+ dist/config.properties         parametres de connexion a la base (serveur)
+ dist/lancer_serveur.bat/.sh    lance le serveur
+ dist/lancer_client.bat/.sh     lance le client
+ dist/lancer_tests.bat/.sh      lance les tests automatiques (section 6 du sujet)
+ dist/rapport_tests.txt         resultat des tests (29 tests, 0 echec)
+ dist/exemple_logs.txt          exemple de fichier logs.txt genere par le serveur
+
+2. PREREQUIS
+-------------------------------------------------------------------------------
+ - Java 11 ou plus recent (JDK 17 ou 21 recommande).
+ - MySQL ou MariaDB demarre sur localhost:3306 (ex. XAMPP : bouton "Start" sur MySQL).
+   Utilisateur "root" SANS mot de passe (configuration par defaut de XAMPP).
+   Autre utilisateur / mot de passe : modifier dist/config.properties.
+
+3. BASE DE DONNEES (ReservationDB)
+-------------------------------------------------------------------------------
+ Deux possibilites (au choix) :
+
+ A) Automatique : au demarrage, le serveur cree lui-meme la base ReservationDB,
+    les tables, les cles, les triggers et les donnees de demonstration si elles
+    n'existent pas. Il n'y a rien a faire.
+
+ B) Import manuel de l'export fourni :
+      - phpMyAdmin : onglet "Importer" -> choisir database/ReservationDB.sql -> Executer
+      - ou en ligne de commande :  mysql -u root < database/ReservationDB.sql
+
+ Tables :
+   Utilisateur  (id PK, nom, email UNIQUE, motDePasse, role ADMIN/USER)
+   Salle        (id PK, nom UNIQUE, type, capacite, disponible)
+   Reservation  (id PK, idUtilisateur FK -> Utilisateur, idSalle FK -> Salle,
+                 date, heureDebut, heureFin, motif, statut CONFIRMEE/ANNULEE)
+ Les mots de passe sont stockes haches (SHA-256), jamais en clair.
+
+ Comptes de demonstration :
+   ADMIN : admin@reservation.ma   /  admin123
+   USER  : ahmed@reservation.ma   /  user123
+   USER  : salma@reservation.ma   /  user123
+   USER  : youssef@reservation.ma /  user123
+
+4. LANCER L'APPLICATION
+-------------------------------------------------------------------------------
+ 1) Demarrer MySQL (XAMPP).
+ 2) Lancer le SERVEUR :   double-clic sur dist/lancer_serveur.bat
+                          ou :  java -jar ReservationServer.jar
+    -> le serveur ecoute sur le port 5000 et ecrit logs.txt dans le dossier courant.
+ 3) Lancer un ou plusieurs CLIENTS (autant que voulu, meme sur plusieurs PC) :
+                          double-clic sur dist/lancer_client.bat
+                          ou :  java -jar ReservationClient.jar
+    -> dans l'ecran de connexion, "Serveur" = localhost et "Port" = 5000
+       (mettre l'adresse IP du serveur si le client est sur un autre ordinateur).
+
+5. UTILISATION
+-------------------------------------------------------------------------------
+ - Authentification : email + mot de passe.
+ - Tableau de bord : nombre de reservations (total / confirmees / annulees /
+   aujourd'hui), nombre de salles (total / disponibles), histogramme par salle.
+ - Reservations : tableau (JTable) ; ajouter, modifier, annuler, supprimer,
+   rechercher (salle, utilisateur, motif, statut, date). Cliquer une ligne pour
+   la charger dans le formulaire. Formats : date AAAA-MM-JJ, heure HH:MM.
+   Un utilisateur ne modifie que SES reservations ; l'ADMIN peut tout modifier.
+ - Administration des salles (ADMIN uniquement) : ajouter, modifier, supprimer.
+ - Fichiers :  "Exporter CSV"            -> reservations.csv (ouvrable dans Excel)
+               "Sauvegarder (binaire)"   -> reservations.dat (serialisation Java)
+               "Lire fichier binaire"    -> relit et affiche un fichier .dat
+ - Si le serveur s'arrete : le client affiche "Connexion perdue" et revient a
+   l'ecran de connexion ; relancer le serveur puis se reconnecter.
+
+6. ARCHITECTURE  (correspondance avec le sujet)
+-------------------------------------------------------------------------------
+ 1. Base de donnees et JDBC (3 pts)
+      reservation.db.DatabaseInitializer  creation tables, cles, donnees
+      reservation.db.DatabaseConnection   classe DatabaseConnection (JDBC)
+      reservation.db.ReservationDAO       CRUD des reservations (PreparedStatement)
+      reservation.db.SalleDAO / UtilisateurDAO
+ 2. Reseau et serialisation (4 pts)
+      reservation.net.ReservationServer   ServerSocket, port 5000
+      reservation.net.ReservationClient   Socket
+      reservation.net.Request / Response  implements Serializable
+      ObjectInputStream / ObjectOutputStream pour echanger les objets
+      Operations : authentification, consultation des salles, ajout,
+      modification, annulation, consultation des reservations (enum Action)
+ 3. Threads et synchronisation (3 pts)
+      reservation.net.ClientHandler       implements Runnable
+      ReservationServer cree un Thread par client connecte (clients simultanes)
+      reservation.service.ReservationService : operations d'ecriture
+      synchronisees (synchronized)
+    Cas a traiter (deux clients, meme salle, memes horaires) - verification au
+    niveau de la base de donnees, en 3 couches :
+      a) transaction + SELECT ... FOR UPDATE sur la ligne de la salle
+         (les reservations concurrentes d'une meme salle sont serialisees) ;
+      b) controle de chevauchement : heureDebut < fin_demandee ET
+         heureFin > debut_demande ;
+      c) triggers SQL trg_reservation_insert / trg_reservation_update qui
+         refusent tout chevauchement meme si l'on insere directement en SQL.
+    Le 2e client recoit : "Salle indisponible : ce creneau chevauche une
+    reservation existante."
+ 4. Interface Swing (4 pts)
+      reservation.ui.LoginFrame (authentification), DashboardPanel (statistiques),
+      ReservationsPanel (JTable + CRUD + recherche), SallesPanel (admin).
+      reservation.ui.AsyncTask = SwingWorker : les operations reseau/JDBC
+      ne bloquent jamais l'interface.
+ 5. Gestion des fichiers (3 pts)
+      reservation.util.FileManager : logs.txt (date | utilisateur | operation |
+      resultat), export CSV, sauvegarde et lecture binaire (serialisation).
+ 6. Tests et validation (3 pts)
+      reservation.test.ReservationTests  (voir section 8)
+
+7. OUVRIR / COMPILER LE PROJET DANS INTELLIJ IDEA
+-------------------------------------------------------------------------------
+ 1) File > New > Project from Existing Sources... > choisir le dossier du projet.
+ 2) File > Project Structure > Modules > Sources : marquer le dossier "src"
+    comme "Sources" (bleu).
+ 3) Project Structure > Libraries > "+" > Java > lib/mariadb-java-client.jar.
+ 4) Project SDK : JDK 11 ou plus.
+ 5) Executer :
+      - serveur : classe reservation.net.ReservationServer (main)
+      - client  : classe reservation.ui.ClientApp (main)
+      - tests   : classe reservation.test.ReservationTests (main)
+    (lancer le serveur AVANT le client ; ne pas lancer les tests avec le
+    serveur deja demarre : ils demarrent leur propre serveur sur le port 5000.)
+ Le dossier de travail (ou config.properties et logs.txt sont lus/ecrits) est
+ celui de la configuration d'execution : "Working directory" = racine du projet.
+
+ Reconstruire les .jar en ligne de commande (optionnel) :
+    javac --release 11 -encoding UTF-8 -cp lib/mariadb-java-client.jar -d out $(find src -name "*.java")
+    puis assembler les classes + le contenu du driver dans un jar avec
+    Main-Class = reservation.net.ReservationServer (serveur) ou
+    reservation.ui.ClientApp (client).
+
+8. TESTS ET VALIDATION  (dist/rapport_tests.txt)
+-------------------------------------------------------------------------------
+ Lancer :  dist/lancer_tests.bat   (MySQL demarre, serveur arrete)
+ Les tests verifient automatiquement :
+   1. authentification (mauvais mot de passe refuse, acces sans login refuse,
+      droits USER / ADMIN) et operations CRUD ;
+   2. plusieurs clients (4) connectes simultanement et actifs en parallele ;
+   3. reservations concurrentes : 8 clients reservent en meme temps la meme
+      salle sur des horaires qui se chevauchent -> exactement 1 succes, 7 refus
+      avec message d'indisponibilite ; puis 6 insertions SQL directes
+      concurrentes -> 1 seule acceptee par la base (trigger) ;
+   4. generation de logs.txt, export CSV, sauvegarde binaire puis relecture ;
+   5. perte de connexion : le client detecte l'arret du serveur
+      (ConnectionLostException) et affiche un message clair.
+ Les donnees de test sont supprimees automatiquement a la fin.
+
+9. DEPANNAGE
+-------------------------------------------------------------------------------
+ - "Impossible de se connecter a la base de donnees" : MySQL n'est pas demarre,
+   ou mauvais utilisateur/mot de passe -> corriger dist/config.properties.
+ - Erreur d'authentification avec MySQL 8 (caching_sha2_password) : utiliser
+   MariaDB/XAMPP, ou creer un utilisateur avec mysql_native_password :
+     ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '';
+ - "Impossible de joindre le serveur" dans le client : le serveur n'est pas lance,
+   ou mauvaise adresse/port, ou pare-feu (autoriser le port 5000).
+ - "Address already in use" : le port 5000 est deja pris (un serveur tourne
+   deja). Un autre port peut etre donne :  java -jar ReservationServer.jar 5001
+ - Caracteres accentues mal affiches dans la console Windows : sans importance
+   (l'interface Swing et la base sont en UTF-8).
+===============================================================================
